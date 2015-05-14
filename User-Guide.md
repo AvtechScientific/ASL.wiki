@@ -28,7 +28,8 @@ ASL is distributed with a _Developer Guide_ that can be found in the `doc` direc
 
 The _Developer Guide_ can be generated using [Doxygen](http://doxygen.org) locally from the source code's comments by executing `doxygen` from within the `doc/Developer-Guide` directory of the ASL distribution. Graphviz is needed as well.
 
-On Debian/Ubuntu it can be installed like this: `apt-get install doxygen graphviz`
+On Debian/Ubuntu it can be installed like this:
+`apt-get install doxygen graphviz`
 
 [MathJax](http://www.mathjax.org/) is used by Doxygen to display formulas. By default the Javascript is loaded from their CDN but it also can be installed locally (the `MATHJAX_RELPATH` in the Doxyfile has to be changed accordingly).
 
@@ -47,7 +48,8 @@ On Debian/Ubuntu it can be installed like this: `apt-get install doxygen graphvi
 
 ## Installation
 
-Installation destination can be changed `cmake -DCMAKE_INSTALL_PREFIX=/some/path/test/install ..`
+Installation destination can be changed:
+`cmake -DCMAKE_INSTALL_PREFIX=/some/path/test/install ..`
 
 ## Compilation
 
