@@ -6,7 +6,6 @@ This Wiki is the home of the latest [ASL](http://asl.org.il) documentation.
 
 The documentation is rather sparse for the moment, but is steadily improved and extended. Feel free to contribute.
 
-
 ## How to contribute
 
 1. Keep each document (a tutorial or the user guide) in one long page/file, so it remains portable and convertable by external tools.
