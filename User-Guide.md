@@ -36,28 +36,32 @@ On Debian/Ubuntu it can be installed like this:
 
 # Getting started with ASL
 
-## Required software
-
-- [OpenCL](https://www.khronos.org/opencl/)
-- [C++ bindings for OpenCL](https://www.khronos.org/registry/cl/api/1.1/cl.hpp)
-- [boost](http://www.boost.org/)
-- [VTK](http://vtk.org)
-- optional: [matio](https://sourceforge.net/projects/matio/)
-
-[CMake](http://www.cmake.org/) is used to build the project.
-
 ## Installation
 
-Installation destination can be changed:
-`cmake -DCMAKE_INSTALL_PREFIX=/some/path/test/install ..`
+1. Install [cmake](http://cmake.org) (BSD License) and the required libraries:
+	- [OpenCL](https://www.khronos.org/opencl) (OpenCL Specification License)
+	- [C++ bindings for OpenCL](https://www.khronos.org/registry/cl/api/1.1/cl.hpp) (OpenCL Specification License)
+	- [boost](http://www.boost.org) (Boost Software License)
+	- [VTK](http://vtk.org) (BSD License)
+	- optional: [matio](https://sourceforge.net/projects/matio) (BSD License)
+2. Download and extract the [ASL source code archive](https://github.com/AvtechScientific/ASL/releases/latest).
+3. Create a build directory: `mkdir build-asl; cd build-asl`
+4. Use [cmake generator](http://www.cmake.org/cmake/help/v3.2/manual/cmake-generators.7.html) to produce Makefiles: `cmake -G "Unix Makefiles" ../ASL` or project files for your IDE (Visual Studio, Xcode, Eclipse, etc.): `cmake -G "Visual Studio 10" ../ASL`
+5. Run make (as root if installing into default destination `/usr/local`): `make install` (installation destination can be changed: `cmake -DCMAKE_INSTALL_PREFIX=/some/path/test/install ..`).
 
-## Compilation
+## Running an example
 
+1. Go to tests: `cd test/testPhysics/flow/locomotive_in_tunnel`
+2. Copy sample ASL configuration file: `cp ../../../../../ASL/test/input_data/asl.ini .`
+3. Copy the .stl input file: `cp ../../../../../ASL/test/input_data/locomotive.stl .`
+4. Run: `./locomotive_in_tunnel`
+5. Post-processing: [step by step example](https://github.com/AvtechScientific/ASL/wiki/User-Guide#post-processing).
 
-## Programming with ASL
+## Writing your own code using ASL
 
-As long as the user guide is not complete, the best way to get started with ASL is to learn the [examples](http://asl.org.il/doc/Developer-Guide/examples.html) distributed in the `test/testPhysics` directory. For better understanding of the underlying concepts the [developer guide](http://asl.org.il/doc/Developer-Guide/) can be studied. Some examples require input files (like .stl files), they can be found in `test/input_data`. They were obtained from [GrabCAD](https://grabcad.com/) and are subject to their [Terms of Service](https://grabcad.com/terms).
-
+1. As long as the User Guide is not complete, the best way to get started with ASL is to learn the [examples](http://asl.org.il/doc/Developer-Guide/examples.html) distributed in the `test/testPhysics` directory. For better understanding of the underlying concepts the [Developer Guide](http://asl.org.il/doc/Developer-Guide/) can be studied.
+2. To build your program using `cmake` see e.g. `test/testPhysics/flow/CMakeLists.txt`
+3. To build your program with tools others than `cmake` run `make VERBOSE=1` and/or consult `CMakeCache.txt` to get better understanding of the compiler flags, library paths and dependencies involved. The output of `make install` shows the location of installed public include headers and libraries (by default: `/usr/local/include/asl-X.Y.Z` and `/usr/local/lib`).
 
 # Fundamental data types
 
