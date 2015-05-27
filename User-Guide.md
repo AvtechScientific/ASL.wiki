@@ -5,7 +5,7 @@ The latest version of this document can be found at <https://github.com/AvtechSc
 
 ## What is ASL
 
-__Advanced Simulation Library (ASL)__ is an open source multiphysics simulation software package and a tool for solving Partial Differential Equations. Its computational engine is based, among others, on the [Lattice Boltzmann methods](http://en.wikipedia.org/wiki/Lattice_Boltzmann_methods) and is written in [OpenCL](http://en.wikipedia.org/wiki/OpenCL) which enable [extraordinarily efficient deployment](http://asl.org.il/benchmarks) on a variety of massively parallel architectures, ranging from inexpensive FPGAs, DSPs and GPUs up to heterogeneous clusters and supercomputers. The engine is hidden entirely behind C++ classes, so that no OpenCL knowledge is required from the application programmers. ASL can be utilized to model various coupled physical and chemical phenomena, especially in the field of CFD.
+__Advanced Simulation Library (ASL)__ is an open source multiphysics simulation software package. Its computational engine is based, among others, on the [Lattice Boltzmann methods](http://en.wikipedia.org/wiki/Lattice_Boltzmann_methods) and is written in [OpenCL](http://en.wikipedia.org/wiki/OpenCL) which enable [extraordinarily efficient deployment](http://asl.org.il/benchmarks) on a variety of massively parallel architectures, ranging from inexpensive FPGAs, DSPs and GPUs up to heterogeneous clusters and supercomputers. The engine is hidden entirely behind C++ classes, so that no OpenCL knowledge is required from the application programmers. ASL can be utilized to model various coupled physical and chemical phenomena, especially in the field of CFD.
 
 ## Implemented features
 
