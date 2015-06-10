@@ -73,8 +73,10 @@ On Debian/Ubuntu it can be installed like this:
 
 # Interfacing with other software, file formats
 
-- All file formats supported by [VTK](http://vtk.org) (.vti, .stl, etc..)
-- MATLAB (export)
+VTK/ParaView, MATLAB:
+
+- [import file formats](http://asl.org.il/doc/Developer-Guide/group___i_o.html): .stl .vtp .vtk .vti .mnc .dcm
+- [export file formats](http://asl.org.il/doc/Developer-Guide/group___i_o.html): .vti .mat
 
 
 # Utilities
@@ -226,6 +228,5 @@ Sample state file: [locomotive_in_tunnel.pvsm](media/locomotive_in_tunnel/locomo
 [![Tube1](media/locomotive_in_tunnel/16_Tube1.png)](media/locomotive_in_tunnel/16_Tube1.png)
 
 [![Locomotive_SantaFe_stl](media/locomotive_in_tunnel/17_Locomotive_SantaFe_stl.png)](media/locomotive_in_tunnel/17_Locomotive_SantaFe_stl.png)
-
 
 
