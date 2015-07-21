@@ -18,15 +18,11 @@ See [ASL features](http://asl.org.il/features).
 - [Issue tracker](https://github.com/AvtechScientific/ASL/issues)
 - [Commercial support](http://avtechscientific.com/services)
 
-## Wiki/User Guide
-
-The _User Guide_ can be converted from the Markdown into other formats like html, pdf, odt, etc., using [Pandoc](http://johnmacfarlane.net/pandoc/): `pandoc User-Guide.md -o User-Guide.html`
-
 ## Distributed documentation
 
 ASL is distributed with a _Developer Guide_ that can be found in the `doc` directory.
 
-The _Developer Guide_ can be generated using [Doxygen](http://doxygen.org) locally from the source code's comments by executing `doxygen` from within the `doc/Developer-Guide` directory of the ASL distribution. Graphviz is needed as well.
+The _Developer Guide_ can be generated using [Doxygen](http://doxygen.org) locally from the source code's comments by enabling `WITH_API_DOC` option: `cmake -DWITH_API_DOC=ON -G "Unix Makefiles" ../ASL`. Documentation will be installed into `share/doc/ASL/html` subdirectory of the installation. Graphviz is recommended for better visualization of graphs.
 
 On Debian/Ubuntu it can be installed like this:
 `apt-get install doxygen graphviz`
