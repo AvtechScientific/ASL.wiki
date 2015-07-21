@@ -43,7 +43,8 @@ On Debian/Ubuntu it can be installed like this:
 	- [C++ bindings for OpenCL](https://www.khronos.org/registry/cl/api/1.1/cl.hpp) (OpenCL Specification License)
 	- [boost](http://www.boost.org) (Boost Software License)
 	- [VTK](http://vtk.org) (BSD License)
-	- optional: [matio](https://sourceforge.net/projects/matio) (BSD License)
+	- [optional](https://github.com/AvtechScientific/ASL/blob/master/cmake/ASLBuildOptions.cmake#L3): Matlab support with [matio](https://sourceforge.net/projects/matio) (BSD License)
+	- [optional](https://github.com/AvtechScientific/ASL/blob/master/cmake/ASLBuildOptions.cmake#L4): API documentation with [doxygen](http://doxygen.org) (preferably with [graphviz](http://www.graphviz.org))
 2. Download and extract the [ASL source code archive](https://github.com/AvtechScientific/ASL/releases/latest).
 3. Create a build directory: `mkdir build-asl; cd build-asl`
 4. Use [cmake generator](http://www.cmake.org/cmake/help/v3.2/manual/cmake-generators.7.html) to produce Makefiles: `cmake -G "Unix Makefiles" ../ASL` or project files for your IDE (Visual Studio, Xcode, Eclipse, etc.): `cmake -G "Visual Studio 10" ../ASL`
@@ -51,18 +52,27 @@ On Debian/Ubuntu it can be installed like this:
 
 ## Running an example
 
-1. Go to tests: `cd test/testPhysics/flow/locomotive_in_tunnel`
-2. Copy sample ASL configuration file: `cp ../../../../../ASL/test/input_data/asl.ini .`
-3. Copy the .stl input file: `cp ../../../../../ASL/test/input_data/locomotive.stl .`
-4. Run: `./locomotive_in_tunnel`
-5. Post-processing: [step by step example](https://github.com/AvtechScientific/ASL/wiki/User-Guide#post-processing).
+1. Go to examples: `cd examples/flow/locomotive_in_tunnel`
+2. Copy the .stl input file: `cp ../../../../ASL/examples/input_data/locomotive.stl .`
+3. Run: `./locomotive_in_tunnel`. Optionally: change some parameters - `./locomotive_in_tunnel --dx 0.1 --dt 2` or write all of them into a file for later editing/reuse - `./locomotive_in_tunnel -g bigGrid.ini`. List all available options - `locomotive_in_tunnel -h`.
+4. Post-processing: see [step by step example](https://github.com/AvtechScientific/ASL/wiki/User-Guide#post-processing) and the ParaView state file `examples/input_data/locomotive_in_tunnel.pvsm`.
 
 ## Writing your own code using ASL
 
-1. As long as the User Guide is not complete, the best way to get started with ASL is to learn the [examples](http://asl.org.il/doc/Developer-Guide/examples.html) distributed in the `test/testPhysics` directory. For better understanding of the underlying concepts the [Developer Guide](http://asl.org.il/doc/Developer-Guide/) can be studied.
-2. To build your program using `cmake` see e.g. `test/testPhysics/flow/CMakeLists.txt`
-3. To build your program with tools others than `cmake` run `make VERBOSE=1` and/or consult `CMakeCache.txt` to get better understanding of the compiler flags, library paths and dependencies involved. The output of `make install` shows the location of installed public include headers and libraries (by default: `/usr/local/include/asl-X.Y.Z` and `/usr/local/lib`).
-4. ASL uses [Semantic Versioning](http://semver.org/) to make dependency management easy.
+1. As long as the User Guide is not complete, the best way to get started with ASL is to learn the [examples](http://asl.org.il/doc/Developer-Guide/examples.html) distributed in the `examples` directory, start with [examples/flow/locomotive_in_tunnel.cc](http://asl.org.il/doc/Developer-Guide/locomotive_in_tunnel_8cc-example.html). For better understanding of the underlying concepts the [Developer Guide](http://asl.org.il/doc/Developer-Guide/) can be studied.
+2. ASL uses [Semantic Versioning](http://semver.org/) to make dependency management easy.
+3. ASL installation supplies `ASL.pc` and `ASLConfig.cmake` files. To build your program using:
+	- `pkg-config`: launch ``c++ `pkg-config --cflags --libs ASL` -o locomotive_in_tunnel locomotive_in_tunnel.cc``
+	- `cmake`: write a basic `CMakeLists.txt` file:
+
+```cmake
+project(locomotive)
+cmake_minimum_required(VERSION 3.0.2 FATAL_ERROR)
+find_package(ASL 0.1.4 CONFIG REQUIRED)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
+add_executable(locomotive_in_tunnel locomotive_in_tunnel.cc)
+target_link_libraries(locomotive_in_tunnel PRIVATE ASL::aslnum ASL::aslvtk ASL::asl)
+```
 
 
 # Fundamental data types
@@ -83,27 +93,29 @@ VTK/ParaView, MATLAB:
 
 ## Parameters Manager
 
-`ParamatersManager` class facilitates the input of application paramters from the command line and/or from file.
-An application reads its configuration parameters from the command line or from the `parameters.ini` file that it assumes to reside in the working folder. The working folder, which is where all the file input and output occurs, can be defined in three ways: (1) through the command line option `-folder`; (2) as a singleton command line parameter; or (3) a default value which is the folder `Default` under the current directory of execution.  It is recommended to use a separate folder with a relevant descriptive name for each set of simulation parameters.
-
-In addition, the computation device must be defined as described later on.
+ASL `ParamatersManager` and `ApplicationParamatersManager` classes facilitate the input of application parameters from the command line and/or from file.
+An application reads its configuration parameters from the command line or from the supplied parameters file (either through the command line option `--parameters` in short `-p`: `multicomponent_flow -p BigTubesParams.ini` or as a singleton command line parameter: `multicomponent_flow HighComponent2Velocity.ini`). It is recommended to use a separate folder with a relevant descriptive name for each set of simulation parameters.
 
 ## Command line options
 
 Example `multicomponent_flow` program, shown bellow, accepts a variety of command line options for operation, all of them can be listed using `--help` or, in short, `-h` option. Output of the `multicomponent_flow --help` command:
 
 ```
-Usage: multicomponent_flow [WORKING_FOLDER] [OPTION]...
+Usage: multicomponent_flow [PARAMETERS_FILE] [OPTION]...
 
 Generic options:
-  -h [ --help ]                  display this help and exit
-  -v [ --version ]               display version and exit
-  -d [ --devices ]               display available devices and exit
-  -f [ --folder ] arg (=Default) path to the working folder that contains 
-                                 configuration file - parameters.ini
-  -c [ --check ]                 check configuration for consistency and exit
+  -h [ --help ]           Display this help and exit
+  -v [ --version ]        Display version and exit
+  -d [ --devices ]        Display all available devices and exit
+  -p [ --parameters ] arg Path to the parameters file
+  -g [ --generate ] arg   Generate default parameters file, write it and exit
+  -c [ --check ]          Check parameters for consistency and exit
 
-Configuration options:
+Parameters options:
+  --platform arg (=Advanced Micro Devices, Inc.)
+                                        Default computation platform
+  --device arg (=AMD FX(tm)-6300 Six-Core Processor)
+                                        Default computation device
   --dx arg (=0.00050000000000000001)    space step
   --dt arg (=1)                         time step
   --simulation_time arg (=0.002)        simulation time
@@ -113,41 +125,43 @@ Configuration options:
   --tubeD arg (=0.050000000000000003)   tube's diameter
   --pumpL arg (=0.025000000000000001)   pump's length
   --pumpD arg (=0.029999999999999999)   pump's diameter
-  --oil_in_velocity arg (=0.080000000000000002)
-                                        flow velocity in the oil input
-  --water_in_velocity arg (=0.16)       flow velocity in the water input
-  --gas_in_velocity arg (=0.10000000000000001)
-                                        flow velocity in the gas input
+  --component2_in_velocity arg (=0.080000000000000002)
+                                        flow velocity in the component2 input
+  --component1_in_velocity arg (=0.16)  flow velocity in the component1 input
+  --component3_in_velocity arg (=0.10000000000000001)
+                                        flow velocity in the component3 input
 ```
 
 The options can be divided into two groups: generic options and configuration options. The first group displays useful auxiliary information about the software and the hardware deployed. The the second group sets the simulation configuration parameters. All the parameters with their descriptions, alternative names and default values are listed in the table above. Next, we describe some of the parameters in detail.
 
 ## Parameters file
 
-All the simulation configuration parameters mentioned in previous section can be set within a file named `parameters.ini` located in the working folder. Parameter values passed directly in the command line override values in the file. A typical `parameters.ini` file looks as follows:
+All the simulation configuration parameters mentioned in the previous section can be set within a parameters file which can be generated `locomotive_in_tunnel -g BigGrid/BigGridParams.ini`, edited and reused `locomotive_in_tunnel BigGrid/BigGridParams.ini`. Output files will be placed into the `BigGrid` directory. Descriptive names can help organize multiple parameters sets and respective simulation results. Parameter values passed directly in the command line override values in the file. A typical parameters file looks as follows:
 
 ```
-# Brain Shift Simulator
+# Parameters file
+# Generated by locomotive_in_tunnel version 1.0
 
-# All lengths and positions values are in mm
-# mu0 is the instantaneous shear modulus in undeformed state [Pa]
+# Get the list of all available computation devices by running:
+# `locomotive_in_tunnel -d`
 
-# Files
-skull_file = skull.vti
-brain_file = brain.vti
+# Default computation platform
+platform = Advanced Micro Devices, Inc.
 
-# Physics
-g = -9.8 -1 0
+# Default computation device
+device = AMD FX(tm)-6300 Six-Core Processor
 
-# Numerics
-dt = 1e-5
-simulation_time = 2e-3
-output_interval = 1e-4
+# space step, [m]
+dx = 0.08
 
-# Media
-shear_modulus = 1.e6
-bulk_modulus = 2.5e6
-rho = 900
+# time step, [s]
+dt = 1
+
+# kinematic viscosity, [m^2/s]
+nu = 0.001
+
+# iterations number
+iterations = 20001
 ```
 
 
@@ -158,24 +172,18 @@ The available computation devices, i.e. the computer hardware usable by an appli
 ```
 pitot_tube_ice 0.1
 
+Default computation device:
+platform = Advanced Micro Devices, Inc.
+device = AMD FX(tm)-6300 Six-Core Processor
+
+List of all available platforms and their devices:
 Platform: Advanced Micro Devices, Inc.
 Number of devices: 2
 	Tahiti
 	AMD FX(tm)-6300 Six-Core Processor
-
-Default device: Advanced Micro Devices, Inc., Tahiti
 ```
 
-This information is useful for performance benchmarking and comparison of different computer systems. In addition, it can be used to define the default platform and default device in the `asl.ini`.
-
-ASL is configured through `asl.ini` file which has to reside in the same folder as the application's executable file. `asl.ini` has only two configuration parameters: platform of the device to be used by default for computation, device to be used by default for computation. If desired platform and device are not detected the user will be warned and the automatically found device will be used. Below one can find a typical `asl.ini` file.
-
-```
-# ASL configuration file
-
-platform = Advanced Micro Devices, Inc.
-device = AMD FX(tm)-6300 Six-Core Processor
-```
+This information is useful for performance benchmarking and comparison of different computer systems. By default first found device is used for computation; this can be changed either through the parameters file or from the command line: `pitot_tube_ice --device 'AMD FX(tm)-6300 Six-Core Processor'`
 
 
 # Post-processing
