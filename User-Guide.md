@@ -20,9 +20,9 @@ See [ASL features](http://asl.org.il/features).
 
 ## Distributed documentation
 
-ASL is distributed with a _Developer Guide_ that can be found in the `doc` directory.
+ASL is distributed with a _Developer Guide_.
 
-The _Developer Guide_ can be generated using [Doxygen](http://doxygen.org) locally from the source code's comments by enabling `WITH_API_DOC` option: `cmake -DWITH_API_DOC=ON -G "Unix Makefiles" ../ASL`. Documentation will be installed into `share/doc/ASL/html` subdirectory of the installation. Graphviz is recommended for better visualization of graphs.
+The _Developer Guide_ can be generated using [Doxygen](http://doxygen.org) locally from the source code's comments by enabling `WITH_API_DOC` option: `cmake -DWITH_API_DOC=ON -G "Unix Makefiles" ../ASL`. Documentation will be installed into `share/doc/ASL/html` subdirectory of the installation destination. Graphviz is recommended for better visualization of graphs.
 
 On Debian/Ubuntu it can be installed like this:
 `apt-get install doxygen graphviz`
