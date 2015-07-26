@@ -55,7 +55,7 @@ On Debian/Ubuntu it can be installed like this:
 
 ## Writing your own code using ASL
 
-1. As long as the User Guide is not complete, the best way to get started with ASL is to learn the [examples](http://asl.org.il/doc/Developer-Guide/examples.html) distributed in the `examples` directory, start with [examples/flow/locomotive_in_tunnel.cc](http://asl.org.il/doc/Developer-Guide/locomotive_in_tunnel_8cc-example.html). For better understanding of the underlying concepts the [Developer Guide](http://asl.org.il/doc/Developer-Guide/) can be studied.
+1. As long as the User Guide is not complete, the best way to get started with ASL is to learn the [examples](http://asl.org.il/doc/Developer-Guide/examples.html) distributed in the `examples` directory and the [API documentation](http://asl.org.il/doc/Developer-Guide/), start with [examples/flow/locomotive_in_tunnel.cc](http://asl.org.il/doc/Developer-Guide/locomotive_in_tunnel_8cc-example.html). For better understanding of the underlying concepts the [Developer Guide](http://asl.org.il/doc/Developer-Guide/) can be studied.
 2. ASL uses [Semantic Versioning](http://semver.org/) to make dependency management easy.
 3. ASL installation supplies `ASL.pc` and `ASLConfig.cmake` files. To build your program using:
 	- `pkg-config`: launch ``c++ `pkg-config --cflags --libs ASL` -o locomotive_in_tunnel locomotive_in_tunnel.cc``
