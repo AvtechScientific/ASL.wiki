@@ -4,7 +4,7 @@
 
 This Wiki is the home of the latest [ASL](http://asl.org.il) documentation.
 
-The documentation is rather sparse for the moment, but is steadily improved and extended. Feel free to contribute.
+The documentation is rather sparse for the moment, but is steadily improved and extended. Read [Developer Guide](http://asl.org.il/doc/Developer-Guide) for more information. Feel free to contribute.
 
 ## How to contribute
 
