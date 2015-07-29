@@ -34,12 +34,12 @@ On Debian/Ubuntu it can be installed like this:
 
 ## Installation
 
-1. Install [cmake](http://cmake.org) (BSD License) and the required libraries:
-	- [OpenCL](https://www.khronos.org/opencl) (OpenCL Specification License)
-	- [C++ bindings for OpenCL](https://www.khronos.org/registry/cl/api/1.1/cl.hpp) (OpenCL Specification License)
-	- [boost](http://www.boost.org) (Boost Software License)
-	- [VTK](http://vtk.org) (BSD License)
-	- [optional](https://github.com/AvtechScientific/ASL/blob/master/cmake/ASLBuildOptions.cmake#L3): Matlab support with [matio](https://sourceforge.net/projects/matio) (BSD License)
+1. Install [cmake](http://cmake.org) (>=3.0.2, BSD License) and the required libraries:
+	- [OpenCL](https://www.khronos.org/opencl) (=1.2 (2.0 supplies no C++ bindings), OpenCL Specification License)
+	- [C++ bindings for OpenCL](https://www.khronos.org/registry/cl/api/1.2/cl.hpp) (=1.2 (2.0 supplies no C++ bindings), OpenCL Specification License)
+	- [boost](http://www.boost.org) (>=1.55, Boost Software License)
+	- [VTK](http://vtk.org) (>=6.1, BSD License)
+	- [optional](https://github.com/AvtechScientific/ASL/blob/master/cmake/ASLBuildOptions.cmake#L3): Matlab support with [matio](https://sourceforge.net/projects/matio) (>=1.5.2, BSD License)
 	- [optional](https://github.com/AvtechScientific/ASL/blob/master/cmake/ASLBuildOptions.cmake#L4): API documentation with [doxygen](http://doxygen.org) (preferably with [graphviz](http://www.graphviz.org))
 2. Download and extract the [ASL source code archive](https://github.com/AvtechScientific/ASL/releases/latest).
 3. Create a build directory: `mkdir build-asl; cd build-asl`
@@ -232,5 +232,3 @@ Sample state file: [locomotive_in_tunnel.pvsm](media/locomotive_in_tunnel/locomo
 [![Tube1](media/locomotive_in_tunnel/16_Tube1.png)](media/locomotive_in_tunnel/16_Tube1.png)
 
 [![Locomotive_SantaFe_stl](media/locomotive_in_tunnel/17_Locomotive_SantaFe_stl.png)](media/locomotive_in_tunnel/17_Locomotive_SantaFe_stl.png)
-
-
