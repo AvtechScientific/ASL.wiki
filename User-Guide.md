@@ -35,8 +35,7 @@ On Debian/Ubuntu it can be installed like this:
 ## Installation
 
 1. Install [cmake](http://cmake.org) (>=3.0.2, BSD License) and the required libraries:
-	- [OpenCL](https://www.khronos.org/opencl) (=1.2 (2.0 supplies no C++ bindings), OpenCL Specification License)
-	- [C++ bindings for OpenCL](https://www.khronos.org/registry/cl/api/1.2/cl.hpp) (=1.2 (2.0 supplies no C++ bindings), OpenCL Specification License)
+	- [OpenCL](https://www.khronos.org/opencl) (>=1.2, OpenCL Specification License)
 	- [boost](http://www.boost.org) (>=1.55, Boost Software License)
 	- [VTK](http://vtk.org) (>=6.1, BSD License)
 	- [optional](https://github.com/AvtechScientific/ASL/blob/master/cmake/ASLBuildOptions.cmake#L3): Matlab support with [matio](https://sourceforge.net/projects/matio) (>=1.5.2, BSD License)
@@ -48,17 +47,16 @@ On Debian/Ubuntu it can be installed like this:
 
 ## Running an example
 
-1. Go to examples: `cd examples/flow/locomotive_in_tunnel`
+1. Go to examples: `cd examples/flow/locomotive`
 2. Copy the .stl input file: `cp ../../../../ASL/examples/input_data/locomotive.stl .`
-3. Run: `./locomotive_in_tunnel`. Optionally: change some parameters - `./locomotive_in_tunnel --dx 0.1 --dt 2` or write all of them into a file for later editing/reuse - `./locomotive_in_tunnel -g bigGrid.ini`. List all available options - `locomotive_in_tunnel -h`.
-4. Post-processing: see [step by step example](https://github.com/AvtechScientific/ASL/wiki/User-Guide#post-processing) and the ParaView state file `examples/input_data/locomotive_in_tunnel.pvsm`.
+3. Run: `./locomotive`. Optionally: change some parameters - `./locomotive --dx 0.1 --dt 2` or write all of them into a file for later editing/reuse - `./locomotive -g bigGrid.ini`. List all available options - `locomotive -h`.
+4. Post-processing: see [step by step example](https://github.com/AvtechScientific/ASL/wiki/User-Guide#post-processing) and the ParaView state file `examples/input_data/locomotive.pvsm`.
 
 ## Writing your own code using ASL
 
-1. As long as the User Guide is not complete, the best way to get started with ASL is to learn the [examples](http://asl.org.il/doc/Developer-Guide/examples.html) distributed in the `examples` directory and the [API documentation](http://asl.org.il/doc/Developer-Guide/), start with [examples/flow/locomotive_in_tunnel.cc](http://asl.org.il/doc/Developer-Guide/locomotive_in_tunnel_8cc-example.html). For better understanding of the underlying concepts the [Developer Guide](http://asl.org.il/doc/Developer-Guide/) can be studied.
-2. ASL uses [Semantic Versioning](http://semver.org/) to make dependency management easy.
-3. ASL installation supplies `ASL.pc` and `ASLConfig.cmake` files. To build your program using:
-	- `pkg-config`: launch ``c++ `pkg-config --cflags --libs ASL` -o locomotive_in_tunnel locomotive_in_tunnel.cc``
+1. Take a look on [examples](http://asl.org.il/doc/Developer-Guide/examples.html) and the [API documentation](http://asl.org.il/doc/Developer-Guide/), start with [examples/flow/locomotive.cc](http://asl.org.il/doc/Developer-Guide/locomotive_8cc-example.html)
+2. ASL installation supplies `ASL.pc` and `ASLConfig.cmake` files. To build your program using:
+	- `pkg-config`: launch ``c++ `pkg-config --cflags --libs ASL` -o locomotive locomotive.cc``
 	- `cmake`: write a basic `CMakeLists.txt` file:
 
 ```cmake
@@ -66,10 +64,9 @@ project(locomotive)
 cmake_minimum_required(VERSION 3.0.2 FATAL_ERROR)
 find_package(ASL 0.1.4 CONFIG REQUIRED)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
-add_executable(locomotive_in_tunnel locomotive_in_tunnel.cc)
-target_link_libraries(locomotive_in_tunnel PRIVATE ASL::aslnum ASL::aslvtk ASL::asl)
+add_executable(locomotive locomotive.cc)
+target_link_libraries(locomotive PRIVATE ASL::aslnum ASL::aslvtk ASL::asl)
 ```
-
 
 # Fundamental data types
 
@@ -132,14 +129,14 @@ The options can be divided into two groups: generic options and configuration op
 
 ## Parameters file
 
-All the simulation configuration parameters mentioned in the previous section can be set within a parameters file which can be generated `locomotive_in_tunnel -g BigGrid/BigGridParams.ini`, edited and reused `locomotive_in_tunnel BigGrid/BigGridParams.ini`. Output files will be placed into the `BigGrid` directory. Descriptive names can help organize multiple parameters sets and respective simulation results. Parameter values passed directly in the command line override values in the file. A typical parameters file looks as follows:
+All the simulation configuration parameters mentioned in the previous section can be set within a parameters file which can be generated `locomotive -g BigGrid/BigGridParams.ini`, edited and reused `locomotive BigGrid/BigGridParams.ini`. Output files will be placed into the `BigGrid` directory. Descriptive names can help organize multiple parameters sets and respective simulation results. Parameter values passed directly in the command line override values in the file. A typical parameters file looks as follows:
 
 ```
 # Parameters file
-# Generated by locomotive_in_tunnel version 1.0
+# Generated by locomotive version 1.0
 
 # Get the list of all available computation devices by running:
-# `locomotive_in_tunnel -d`
+# `locomotive -d`
 
 # Default computation platform
 platform = Advanced Micro Devices, Inc.
@@ -192,43 +189,43 @@ Post-processing can be done using [ParaView](http://paraview.org).
 
 Proper paths for the following files need to be provided on state file loading:
 
-1. locomotive_in_tunnel_*.vti - VTK output files.
-2. locomotive.stl - surface geometry file (is distributed in the `test/input_data`).
+1. locomotive_*.vti - VTK output files.
+2. locomotive.stl - surface geometry file (is distributed in the `examples/input_data`).
 
-Sample state file: [locomotive_in_tunnel.pvsm](media/locomotive_in_tunnel/locomotive_in_tunnel.pvsm) (tested on Linux, ParaView 4.0.1 64-bit).
+Sample state file: `examples/input_data/locomotive.pvsm` (tested on Linux, ParaView 4.0.1 64-bit).
 
-[![Loading state file](media/locomotive_in_tunnel/1_LoadState.png)](media/locomotive_in_tunnel/1_LoadState.png)
+[![Loading state file](media/locomotive/1_LoadState.png)](media/locomotive/1_LoadState.png)
 
 ### Filters
 
-[![Filters](media/locomotive_in_tunnel/2_Filters.png)](media/locomotive_in_tunnel/2_Filters.png)
+[![Filters](media/locomotive/2_Filters.png)](media/locomotive/2_Filters.png)
 
-[![ExtractSubset1](media/locomotive_in_tunnel/3_ExtractSubset1.png)](media/locomotive_in_tunnel/3_ExtractSubset1.png)
+[![ExtractSubset1](media/locomotive/3_ExtractSubset1.png)](media/locomotive/3_ExtractSubset1.png)
 
-[![Tunnel](media/locomotive_in_tunnel/4_Tunnel.png)](media/locomotive_in_tunnel/4_Tunnel.png)
+[![Tunnel](media/locomotive/4_Tunnel.png)](media/locomotive/4_Tunnel.png)
 
-[![F](media/locomotive_in_tunnel/5_F.png)](media/locomotive_in_tunnel/5_F.png)
+[![F](media/locomotive/5_F.png)](media/locomotive/5_F.png)
 
-[![InsideTunnel](media/locomotive_in_tunnel/6_InsideTunnel.png)](media/locomotive_in_tunnel/6_InsideTunnel.png)
+[![InsideTunnel](media/locomotive/6_InsideTunnel.png)](media/locomotive/6_InsideTunnel.png)
 
-[![Slice2](media/locomotive_in_tunnel/7_Slice2.png)](media/locomotive_in_tunnel/7_Slice2.png)
+[![Slice2](media/locomotive/7_Slice2.png)](media/locomotive/7_Slice2.png)
 
-[![Contour1](media/locomotive_in_tunnel/8_Contour1.png)](media/locomotive_in_tunnel/8_Contour1.png)
+[![Contour1](media/locomotive/8_Contour1.png)](media/locomotive/8_Contour1.png)
 
-[![Calculator1](media/locomotive_in_tunnel/9_Calculator1.png)](media/locomotive_in_tunnel/9_Calculator1.png)
+[![Calculator1](media/locomotive/9_Calculator1.png)](media/locomotive/9_Calculator1.png)
 
-[![Contour2](media/locomotive_in_tunnel/10_Contour2.png)](media/locomotive_in_tunnel/10_Contour2.png)
+[![Contour2](media/locomotive/10_Contour2.png)](media/locomotive/10_Contour2.png)
 
-[![ComputeDerivatives1](media/locomotive_in_tunnel/11_ComputeDerivatives1.png)](media/locomotive_in_tunnel/11_ComputeDerivatives1.png)
+[![ComputeDerivatives1](media/locomotive/11_ComputeDerivatives1.png)](media/locomotive/11_ComputeDerivatives1.png)
 
-[![Calculator2](media/locomotive_in_tunnel/12_Calculator2.png)](media/locomotive_in_tunnel/12_Calculator2.png)
+[![Calculator2](media/locomotive/12_Calculator2.png)](media/locomotive/12_Calculator2.png)
 
-[![13_CellDatatoPointData1](media/locomotive_in_tunnel/13_CellDatatoPointData1.png)](media/locomotive_in_tunnel/13_CellDatatoPointData1.png)
+[![13_CellDatatoPointData1](media/locomotive/13_CellDatatoPointData1.png)](media/locomotive/13_CellDatatoPointData1.png)
 
-[![Contour3](media/locomotive_in_tunnel/14_Contour3.png)](media/locomotive_in_tunnel/14_Contour3.png)
+[![Contour3](media/locomotive/14_Contour3.png)](media/locomotive/14_Contour3.png)
 
-[![StreamTracer1](media/locomotive_in_tunnel/15_StreamTracer1.png)](media/locomotive_in_tunnel/15_StreamTracer1.png)
+[![StreamTracer1](media/locomotive/15_StreamTracer1.png)](media/locomotive/15_StreamTracer1.png)
 
-[![Tube1](media/locomotive_in_tunnel/16_Tube1.png)](media/locomotive_in_tunnel/16_Tube1.png)
+[![Tube1](media/locomotive/16_Tube1.png)](media/locomotive/16_Tube1.png)
 
-[![Locomotive_SantaFe_stl](media/locomotive_in_tunnel/17_Locomotive_SantaFe_stl.png)](media/locomotive_in_tunnel/17_Locomotive_SantaFe_stl.png)
+[![Locomotive_SantaFe_stl](media/locomotive/17_Locomotive_SantaFe_stl.png)](media/locomotive/17_Locomotive_SantaFe_stl.png)
