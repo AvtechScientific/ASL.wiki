@@ -10,7 +10,7 @@ ASL deployment on different hardware platforms.
 - OS: [Arch Linux](https://www.archlinux.org/)
 - Package: [intel-opencl-runtime](https://aur.archlinux.org/packages/intel-opencl-runtime/)
 - Error: Segmentation Fault
-- Fixed in version: 14.2
+- Fixed in version: (14.2?)
 
 ### POCL
 
