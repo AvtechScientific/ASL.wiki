@@ -55,7 +55,7 @@ Optionally: change parameters `./asl-locomotive --input locomotive.stl --dx 1 --
 
 ## Writing your own code using ASL
 
-1. Take a look on [examples](http://asl.org.il/doc/Developer-Guide/examples.html) and the [API documentation](http://asl.org.il/doc/Developer-Guide/), start with [examples/flow/locomotive.cc](http://asl.org.il/doc/Developer-Guide/locomotive_8cc-example.html)
+1. Take a look at [examples](http://asl.org.il/doc/Developer-Guide/examples.html) and the [API documentation](http://asl.org.il/doc/Developer-Guide/), start with [examples/flow/locomotive.cc](http://asl.org.il/doc/Developer-Guide/locomotive_8cc-example.html)
 2. ASL installation supplies `ASL.pc` and `ASLConfig.cmake` files. To build your program using:
 
 - `pkg-config`: ``c++ `pkg-config --cflags --libs ASL` -std=c++11 -o flow flow.cc``
@@ -88,12 +88,12 @@ VTK/ParaView, MATLAB:
 
 ## Parameters Manager
 
-ASL `ParamatersManager` and `ApplicationParamatersManager` classes facilitate the input of application parameters from the command line and/or from file.
-An application reads its configuration parameters from the command line or from the supplied parameters file (either through the command line option `--parameters` in short `-p`: `multicomponent_flow -p BigTubesParams.ini` or as a singleton command line parameter: `multicomponent_flow HighComponent2Velocity.ini`). It is recommended to use a separate folder with a relevant descriptive name for each set of simulation parameters.
+ASL `ParamatersManager` and `ApplicationParamatersManager` classes facilitates the input of application parameters from command line and/or from file.
+An application read its configuration parameters from command line or from the file supplied as parameter (i.e either through the command line option `--parameters` in short `-p`: `multicomponent_flow -p BigTubesParams.ini` or as a singleton command line parameter: `multicomponent_flow HighComponent2Velocity.ini`). It is recommended to use a separate folder with relevant descriptive name for each set of simulation parameters.
 
 ## Command line options
 
-Example `multicomponent_flow` program, shown bellow, accepts a variety of command line options for operation, all of them can be listed using `--help` or, in short, `-h` option. Output of the `multicomponent_flow --help` command:
+Example `multicomponent_flow` program, shown below, accepts a variety of command line options for operation. All of them can be listed using `--help` or, in short, `-h` option. Output of the `multicomponent_flow --help` command:
 
 ```
 Usage: multicomponent_flow [PARAMETERS_FILE] [OPTION]...
@@ -162,7 +162,7 @@ iterations = 20001
 
 ## Computation devices
 
-The available computation devices, i.e. the computer hardware usable by an application, can be listed using `--devices` option. A typical output can look as follows:
+The available computation devices, i.e. the computer hardware usable by an application, can be listed using `--devices` option. A typical output looks as follows:
 
 ```
 pitot_tube_ice 0.1
