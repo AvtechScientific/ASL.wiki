@@ -11,6 +11,7 @@ ASL deployment on different hardware platforms.
 - Package: [intel-opencl-runtime](https://aur.archlinux.org/packages/intel-opencl-runtime/)
 - Error: Segmentation Fault
 - Fixed in version: some users have reported that it was fixed in 14.2 CL_DRIVER_VERSION 1.2.0.82248, others contradict this statement.
+- Workaround: use [Beignet](https://freedesktop.org/wiki/Software/Beignet/).
 
 ### POCL
 
