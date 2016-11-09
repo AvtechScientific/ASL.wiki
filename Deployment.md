@@ -17,4 +17,4 @@ ASL deployment on different hardware platforms.
 
 - Driver: [POCL](http://portablecl.org/)
 - Error: Segmentation Fault
-- Fixed in version: v0.12-pre (maybe v0.11?)
+- Affected version(s): 0.10, 0.14
