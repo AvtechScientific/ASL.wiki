@@ -13,6 +13,12 @@ ASL deployment on different hardware platforms.
 - Error: Segmentation Fault
 - Workaround: use [Beignet](https://freedesktop.org/wiki/Software/Beignet/).
 
+### Nvidia
+
+- Driver: Nvidia (with bumblebee)
+- Hardware: GeForce 840M
+- OS: Fedora 24
+
 ### POCL
 
 - Driver: [POCL](http://portablecl.org/)
